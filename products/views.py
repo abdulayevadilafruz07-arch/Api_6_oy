@@ -1,7 +1,6 @@
 from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-
 from products.models import Product
 from products.serializers import ProductSerializer
 from rest_framework.exceptions import ValidationError
@@ -103,11 +102,11 @@ def delete_product(request, pk):
     product = Product.objects.filter(pk=pk).first()
     if product is None:
         raise ValidationError('Malumot topilmadi')
-
     product.delete()
 
     data = {
         'success': True,
         "message": 'Product ochirildi'
     }
+
     return Response(data)
